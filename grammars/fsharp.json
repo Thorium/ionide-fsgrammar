@@ -1426,7 +1426,7 @@
                     },
                     "patterns": [
                         {
-                            "name": "constant.character.string.escape.fsharp",
+                            "comment": "doubled braces are literal braces, coloured as the string",
                             "match": "\\{\\{|\\}\\}"
                         },
                         {
@@ -1482,7 +1482,7 @@
                             "match": "\"(\")"
                         },
                         {
-                            "name": "constant.character.string.escape.fsharp",
+                            "comment": "doubled braces are literal braces, coloured as the string",
                             "match": "\\{\\{|\\}\\}"
                         },
                         {
@@ -1531,7 +1531,7 @@
                     },
                     "patterns": [
                         {
-                            "name": "constant.character.string.escape.fsharp",
+                            "comment": "doubled braces are literal braces, coloured as the string",
                             "match": "\\{\\{|\\}\\}"
                         },
                         {
@@ -1571,7 +1571,7 @@
                         },
                         {
                             "name": "invalid.illegal.character.string.fsharp",
-                            "match": "\\\\(([0-9]{1,3})|(x[^\\s{\"]{0,2})|(u[^\\s{\"]{0,4})|(U[^\\s{\"]{0,8})|[^\\s{\"])"
+                            "match": "\\\\(([0-9]{1,3})|(x[^\\s{\"]{0,2})|(u[^\\s{\"]{0,4})|(U[^\\s{\"]{0,8})|[^\\s{\"]|(?=\\{))"
                         },
                         {
                             "include": "#string_formatter"
@@ -2177,8 +2177,32 @@
         "compiler_directives": {
             "patterns": [
                 {
-                    "comment": "the condition of #if / #elif is part of the directive; #nowarn / #warnon take strings or bare warning numbers (FS0040)",
-                    "match": "((?:#if|#elif|#elseif)\\b[^/\\n]*)|(#else|#endif|#light)\\b|(#nowarn|#warnon)\\b((?:\\s+(?![\\x22/])[^\\s\\x22/]+)*)",
+                    "comment": "#if / #elif condition: symbols, logical operators, parentheses (as in VS Code's C# grammar)",
+                    "begin": "(#if|#elif|#elseif)\\b",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.directive.fsharp"
+                        }
+                    },
+                    "end": "$|(?=//|\\(\\*)",
+                    "patterns": [
+                        {
+                            "name": "keyword.operator.logical.fsharp",
+                            "match": "&&|\\|\\||!"
+                        },
+                        {
+                            "name": "keyword.symbol.fsharp",
+                            "match": "[()]"
+                        },
+                        {
+                            "name": "entity.name.variable.preprocessor.symbol.fsharp",
+                            "match": "[_[:alpha:]][_[:alnum:]']*"
+                        }
+                    ]
+                },
+                {
+                    "comment": "#nowarn / #warnon take strings or bare warning numbers (FS0040)",
+                    "match": "(#else|#endif|#light)\\b|(#nowarn|#warnon)\\b((?:\\s+(?![\\x22/])[^\\s\\x22/]+)*)",
                     "captures": {
                         "1": {
                             "name": "keyword.control.directive.fsharp"
@@ -2187,9 +2211,6 @@
                             "name": "keyword.control.directive.fsharp"
                         },
                         "3": {
-                            "name": "keyword.control.directive.fsharp"
-                        },
-                        "4": {
                             "name": "constant.numeric.integer.nativeint.fsharp"
                         }
                     }
