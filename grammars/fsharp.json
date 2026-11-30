@@ -2067,7 +2067,7 @@
                             "include": "#comments"
                         },
                         {
-                            "begin": "(((mutable)\\s[[:alpha:]]+)|[[:alpha:]0-9'`<>^._]*)\\s*((?<!:):(?!:))\\s*",
+                            "begin": "(((mutable)\\s[[:alpha:]]+)|[[:alpha:]0-9'`<>^._]*)\\s*((?<!:):(?![:?>=]))\\s*",
                             "beginCaptures": {
                                 "3": {
                                     "name": "keyword.fsharp"
@@ -2157,7 +2157,7 @@
             "patterns": [
                 {
                     "name": "char.fsharp",
-                    "match": "('\\\\?.')",
+                    "match": "(?<![[:alnum:]_'])('\\\\?.')",
                     "captures": {
                         "1": {
                             "name": "string.quoted.single.fsharp"
