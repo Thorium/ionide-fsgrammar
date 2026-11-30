@@ -87,15 +87,22 @@ let adults (people: (string * int) list) =
         select name
     }
 
+#if DEBUG && !RELEASE
+let mode = "debug"
+#else
+let mode = "release"
+#endif
+
+let guarded = task {
+    try
+        return! Threading.Tasks.Task.FromResult "ok"
+    with
+    | :? TimeoutException as e -> return $"timed out: {e.Message}"
+}
+
 let grouped (people: (string * int) list) =
     query {
         for (name, age) in people do
         groupBy age into g
         select (g.Key, Seq.length g)
     }
-
-#if DEBUG && !RELEASE
-let mode = "debug"
-#else
-let mode = "release"
-#endif

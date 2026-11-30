@@ -18,6 +18,8 @@ let json = $$"""{"name": "{{name}}", "count": {{count}}}"""
 let tripleDollar = $$$"""{{literal}} {{{count}}}"""
 let nested = $"""{ if count > 1 then "many" else "one" }"""
 let braces = $"{ {| A = 1 |}.A } and { [ for i in 1 .. count -> i ] }"
+let name' = name
+let primedInHole = $"the name '{name'}' is quoted"
 let multiLine = $"""
     Name: {name}
     Count: {count}

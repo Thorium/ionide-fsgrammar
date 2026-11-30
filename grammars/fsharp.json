@@ -2264,6 +2264,10 @@
                             "match": "(?<![.\\w'])\\b(on|into)\\b(?![\\w'.])"
                         },
                         {
+                            "name": "keyword.other.query.fsharp",
+                            "match": "(?<![.\\w'])\\b(for|in|do)\\b(?![\\w'.!])"
+                        },
+                        {
                             "include": "#interpolated_braces"
                         },
                         {
